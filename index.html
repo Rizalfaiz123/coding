@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Coding — Panduan Interaktif & Ramah Pemula</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">Belajar<span>Coding</span></a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#jalur">Jalur Belajar</a>
+        <a href="#playground">Playground</a>
+        <a href="#progress">Checklist</a>
+        <a href="#kuis">Kuis</a>
+      </nav>
+      <div class="nav-tools">
+        <button id="fontSizeBtn" class="tool-btn" title="Ukuran Huruf" aria-label="Ubah Ukuran Huruf">A+</button>
+        <button id="themeBtn" class="tool-btn" title="Ganti Tema" aria-label="Ganti Tema">☀️</button>
+        <button id="menuBtn" class="tool-btn mobile-only" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill">Ramah Pemula • Fokus Praktik</span>
+          <h1>Belajar Coding dengan <span class="highlight">Nyaman & Terarah</span></h1>
+          <p>Mulai dari dasar logika hingga membuat halaman web interaktif. Dilengkapi latihan kode langsung di browser, checklist progres, dan kuis singkat.</p>
+          <div class="hero-cta">
+            <a href="#playground" class="btn btn-primary">Coba Playground</a>
+            <a href="#jalur" class="btn btn-outline">Jelajahi Materi</a>
+          </div>
+        </div>
+
+        <div class="code-preview" aria-label="Contoh kode HTML dan JavaScript">
+          <div class="code-top">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="filename">halo.js</span>
+          </div>
+          <pre><code><span class="kw">const</span> sapa = (nama) =&gt; {
+  <span class="kw">return</span> <span class="str">`Halo, ${nama}! Selamat belajar.`</span>;
+};
+
+console.<span class="fn">log</span>(<span class="fn">sapa</span>(<span class="str">"Rina"</span>));</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jalur Belajar -->
+    <section id="jalur" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Jalur Belajar</h2>
+          <p>Pilih topik sesuai tahap kamu saat ini. Klik kartu untuk melihat ringkasan materi.</p>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter tingkat kesulitan">
+          <button class="chip active" data-level="all">Semua Level</button>
+          <button class="chip" data-level="pemula">Pemula</button>
+          <button class="chip" data-level="menengah">Menengah</button>
+        </div>
+
+        <div class="cards-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <!-- Playground Interaktif -->
+    <section id="playground" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Code Playground Mini</h2>
+          <p>Edit kode HTML/CSS di bawah lalu tekan <strong>Jalankan</strong> untuk melihat hasilnya secara langsung.</p>
+        </div>
+
+        <div class="playground-box">
+          <div class="editor-pane">
+            <div class="pane-header">
+              <span>Editor Kode</span>
+              <div class="pane-actions">
+                <button id="resetCodeBtn" class="btn-sm">Reset</button>
+                <button id="runCodeBtn" class="btn-sm btn-run">Jalankan ▶</button>
+              </div>
+            </div>
+            <textarea id="codeInput" spellcheck="false" aria-label="Editor kode HTML dan CSS"></textarea>
+          </div>
+
+          <div class="preview-pane">
+            <div class="pane-header">
+              <span>Hasil Tampilan</span>
+            </div>
+            <iframe id="codeOutput" title="Pratinjau hasil kode" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist Progres -->
+    <section id="progress" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>Checklist Progres Belajar</h2>
+          <p>Tandai langkah yang sudah selesai. Progres tersimpan otomatis di browser kamu.</p>
+        </div>
+
+        <div class="progress-summary">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <span id="progressLabel">0 / 5 selesai (0%)</span>
+        </div>
+
+        <ul class="checklist" id="checklistEl"></ul>
+      </div>
+    </section>
+
+    <!-- Kuis Singkat -->
+    <section id="kuis" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>Kuis Pemahaman Singkat</h2>
+          <p>Uji pemahaman dasar kamu sebelum lanjut ke topik berikutnya.</p>
+        </div>
+
+        <div class="quiz-card" id="quizBox">
+          <div class="quiz-meta" id="quizCounter">Soal 1 dari 3</div>
+          <h3 class="quiz-question" id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback"></p>
+          <div class="quiz-footer">
+            <button id="nextQuizBtn" class="btn btn-primary" disabled>Soal Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Belajar Coding — Dibuat agar mudah dibaca, nyaman di mata, dan bebas gangguan.</p>
+      <a href="#beranda" class="top-link">Ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Materi -->
+  <div class="modal" id="courseModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Tutup modal">&times;</button>
+      <span class="pill" id="modalLevel"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <div class="modal-tip">
+        <strong>Langkah pertama:</strong> <span id="modalAction"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
